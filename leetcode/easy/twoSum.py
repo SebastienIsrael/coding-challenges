@@ -1,17 +1,17 @@
 class Solution:
     def twoSum(self, nums: list[int], target: int) -> list[int]:
         dict_nums = {}
-        for int_ in nums:
-            dict_nums|= {int_: nums.index(int_)}
+        for index, num in enumerate(nums):
+            complement = target - num
+            if complement in dict_nums:
+                return [dict_nums[complement], index]
+            dict_nums[num] = index
+            
+
+        
         
 
-        for key, value in dict_nums.items():
-            maybe = target-key
-            del dict_nums[key]
-            
-            if maybe in dict_nums and maybe:
-                return [value, dict_nums[maybe]]
-
+        
 
 structure1 = Solution()
 nums = [2,7,11,15]
@@ -22,4 +22,9 @@ nums = [3,2,4]
 target = 6
 answer = structure1.twoSum(nums,target)
 print(answer)
+nums = [3,3]
+target = 6
+answer = structure1.twoSum(nums,target)
+print(answer)
+
 
